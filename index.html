@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head><title>Static Methods</title></head>
+<body>
+
+<h1>Static Methods in Class</h1>
+
+<h2>Static Method</h2>
+<p id="o1"></p>
+
+<h2>Static Property</h2>
+<p id="o2"></p>
+
+<h2>Normal vs Static</h2>
+<p id="o3"></p>
+
+<h2>Static in Inheritance</h2>
+<p id="o4"></p>
+
+<script>
+class Calculator {
+    static add(a, b) {
+        return a + b;
+    }
+    static PI = 3.14159;
+}
+
+document.getElementById("o1").innerText = Calculator.add(5, 3);
+document.getElementById("o2").innerText = Calculator.PI;
+
+class MathUtil {
+    static square(x) { return x * x; }
+    cube(x) { return x * x * x; }
+}
+
+let m = new MathUtil();
+document.getElementById("o3").innerText = 
+    "static: " + MathUtil.square(4) + " | normal: " + m.cube(3);
+
+class AdvancedCalc extends Calculator {
+    static multiply(a, b) {
+        return a * b;
+    }
+}
+
+document.getElementById("o4").innerText = 
+    AdvancedCalc.add(10, 5) + " | " + AdvancedCalc.multiply(10, 5);
+</script>
+
+</body>
+</html>
